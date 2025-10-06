@@ -9,6 +9,7 @@ from datetime import datetime
 
 import pandas as pd
 import streamlit as st
+import asyncio
 
 # Add the project root to the path so we can import the modules
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -327,7 +328,8 @@ def process_user_input():
 
     try:
         # Invoke the graph
-        result = graph.invoke(input_state, config)
+        # result = graph.invoke(input_state, config)
+        result = asyncio.run(graph.ainvoke(input_state, config))
 
         # Get updated state
         snapshot = graph.get_state(config)
@@ -539,7 +541,8 @@ def process_supervisor_input():
     config = {"configurable": {"thread_id": st.session_state.thread_id}}
 
     try:
-        result = graph.invoke(Command(resume=supervisor_response), config)
+        # result = graph.invoke(Command(resume=supervisor_response), config)
+        result = asyncio.run(graph.ainvoke(Command(resume=supervisor_response), config))
         snapshot = graph.get_state(config)
         state = snapshot.values
 
